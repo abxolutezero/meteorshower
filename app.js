@@ -209,8 +209,15 @@ function setPlay() {
   State.sync.playing ? State.yt.playVideo() : State.yt.pauseVideo();
 }
 
+function renderLoop() {
+  const m = State.sync.loop;
+  $('#loop').style.opacity = m === 'off' ? '0.3' : '1';
+  $('#loopOne').style.display = m === 'one' ? '' : 'none';
+}
+
 function applyState() {
-  renderQ(); applyVol();
+  
+  renderQ(); applyVol(); renderLoop();
   
   const it = State.sync.q[State.sync.i];
   if(!it) {
@@ -229,9 +236,6 @@ function applyState() {
   $('#now').textContent = it.title;
   $('#pp').innerHTML = State.sync.playing ? ICON_PAUSE : ICON_PLAY;
   $('#memo').value = it.memo || '';
-  
-  if(State.sync.loop === 'off') $('#loop').style.opacity = '0.3';
-  else $('#loop').style.opacity = '1'; 
   
   setPlay();
 }
@@ -259,15 +263,18 @@ function act(fn) {
 
 function step(s, d, auto) {
   let n = s.i + d, len = s.q.length;
-  if(n >= len) { if(auto) { s.playing = false; s.pos = 0; } return; }
+  if(n >= len && s.loop === 'all') n = 0;
+  else if(n >= len) { if(auto) { s.playing = false; s.pos = 0; } return; }
   if(n < 0) n = 0;
   s.i = n; s.pos = 0; s.playing = true;
 }
 
+const LOOP_NEXT = { off: 'all', all: 'one', one: 'off' };
+
 $('#pp').addEventListener('click', () => { const p = getPos(); act(s => { s.pos = p; s.playing = !s.playing; }); });
 $('#next').addEventListener('click', () => act(s => step(s, 1)));
 $('#prev').addEventListener('click', () => act(s => step(s, -1)));
-$('#loop').addEventListener('click', () => act(s => { s.loop = s.loop === 'off' ? 'one' : 'off'; }));
+$('#loop').addEventListener('click', () => act(s => { s.loop = LOOP_NEXT[s.loop] || 'all'; }));
 
 $('#seek').addEventListener('pointerdown', () => State.seeking = true);
 $('#seek').addEventListener('input', e => e.target.style.setProperty('--p', (e.target.value / e.target.max * 100) + '%'));
