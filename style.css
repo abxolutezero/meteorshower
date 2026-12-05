@@ -33,6 +33,11 @@ button.on { border-bottom: 2px solid var(--d); }
   white-space: nowrap;
 }
 
+.row button.ib { width: 32px; height: 32px; padding: 0; flex: none; }
+.ib svg { width: 18px; height: 18px; fill: none; stroke: #666; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ib.btn-primary svg { stroke: var(--l); }
+.ib-end { margin-left: auto; }
+
 input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear { display: none; }
 

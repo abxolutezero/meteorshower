@@ -82,20 +82,20 @@
         <div class="tab-content-wrap">
           <div id="tpl" class="tab tab-pane">
             <div class="row">
-              <select id="plSel"></select>
-              <button id="plNew">add new list</button>
+              <select id="plSel" class="flex-1"></select>
+              <button id="plNew" class="ib"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
             </div>
             <div class="row">
-              <button id="plRen" class="flex-1">edit</button>
-              <button id="plDel" class="flex-1">delete</button>
-              <button id="plUp" title="move up">↑</button>
-              <button id="plDown" title="move down">↓</button>
-              <button id="plAll" class="flex-1 btn-primary">add all</button>
+              <button id="plRen" class="ib"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h12l5 5.5-5 5.5h-12zM7.5 12h5"/></svg></button>
+              <button id="plDel" class="ib"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17M8.5 6.5V3.8h7v2.7M5.8 9.5l1.1 9.3c.1.9.9 1.7 1.8 1.7h6.6c.9 0 1.7-.8 1.8-1.7l1.1-9.3"/></svg></button>
+              <button id="plUp" class="ib"><svg viewBox="0 0 24 24"><path d="M12 20.5v-17M8 7.5l4-4 4 4"/></svg></button>
+              <button id="plDown" class="ib"><svg viewBox="0 0 24 24"><path d="M12 3.5v17M8 16.5l4 4 4-4"/></svg></button>
+              <button id="plAll" class="ib btn-primary ib-end"><svg viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8zM3.5 12.5l8.5 4.5 8.5-4.5M3.5 17l8.5 4.5 8.5-4.5"/></svg></button>
             </div>
             <div class="row pl-add-row">
               <input type="text" id="plUrl" placeholder="paste link" class="flex-1 pl-url-input">
-              <button id="qAddDirect">to queue</button>
-              <button id="plAdd">to list</button>
+              <button id="qAddDirect" class="ib"><svg viewBox="0 0 24 24"><path d="M4 6.5h13M4 12h8M4 17.5h8M15.5 12.5v7l5.5-3.5z"/></svg></button>
+              <button id="plAdd" class="ib"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1 1 0 0 1 1 1v16.2l-6-4.2-6 4.2V4.5a1 1 0 0 1 1-1z"/></svg></button>
             </div>
             <ul id="pl" class="list"></ul>
           </div>
