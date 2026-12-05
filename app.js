@@ -446,6 +446,15 @@ $('#plDel').addEventListener('click', async () => {
   }
 });
 
+const plMove = d => {
+  const j = State.pi + d;
+  if (!State.PL[State.pi] || j < 0 || j >= State.PL.length) return;
+  [State.PL[State.pi], State.PL[j]] = [State.PL[j], State.PL[State.pi]];
+  State.pi = j; savePl();
+};
+$('#plUp').addEventListener('click', () => plMove(-1));
+$('#plDown').addEventListener('click', () => plMove(1));
+
 $('#plAdd').addEventListener('click', async () => {
   if(!State.PL[State.pi]) return showToast('select playlist');
   if(State.PL[State.pi].items.length >= MAX_SONGS) return showToast('limit reached');
